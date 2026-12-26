@@ -1,6 +1,6 @@
 # FlowDeck — Mermaid & AI Outlines to Native Editable PowerPoint (.pptx)
 
-**Live Web Studio (100% Browser-Local, Zero Uploads):** [https://sanfeng666.github.io/flowdeck/](https://sanfeng666.github.io/flowdeck/)
+**Live Web Studio (100% Browser-Local, Zero Uploads):** [https://getflowdeck.xyz/](https://getflowdeck.xyz/)
 
 ChatGPT, Claude, Gemini, and DeepSeek generate clean Mermaid flowcharts and structured roadmaps — but turning them into **editable PowerPoint slides** usually produces blurry screenshots or broken, overlapping vector imports.
 
@@ -26,9 +26,9 @@ Clicking the button compresses the diagram locally into the URL hash (`#z=...`) 
 
 ## Links
 
-- Web Studio: [https://sanfeng666.github.io/flowdeck/](https://sanfeng666.github.io/flowdeck/)
-- Mermaid to Editable PPTX: [https://sanfeng666.github.io/flowdeck/mermaid-to-pptx.html](https://sanfeng666.github.io/flowdeck/mermaid-to-pptx.html)
-- Research & Grant Roadmap Studio: [https://sanfeng666.github.io/flowdeck/research-roadmap-pptx.html](https://sanfeng666.github.io/flowdeck/research-roadmap-pptx.html)
-- Privacy Policy: [https://sanfeng666.github.io/flowdeck/privacy.html](https://sanfeng666.github.io/flowdeck/privacy.html)
-- Terms of Service: [https://sanfeng666.github.io/flowdeck/terms.html](https://sanfeng666.github.io/flowdeck/terms.html)
-- Refund Policy: [https://sanfeng666.github.io/flowdeck/refund.html](https://sanfeng666.github.io/flowdeck/refund.html)
+- Web Studio: [https://getflowdeck.xyz/](https://getflowdeck.xyz/)
+- Mermaid to Editable PPTX: [https://getflowdeck.xyz/mermaid-to-pptx.html](https://getflowdeck.xyz/mermaid-to-pptx.html)
+- Research & Grant Roadmap Studio: [https://getflowdeck.xyz/research-roadmap-pptx.html](https://getflowdeck.xyz/research-roadmap-pptx.html)
+- Privacy Policy: [https://getflowdeck.xyz/privacy.html](https://getflowdeck.xyz/privacy.html)
+- Terms of Service: [https://getflowdeck.xyz/terms.html](https://getflowdeck.xyz/terms.html)
+- Refund Policy: [https://getflowdeck.xyz/refund.html](https://getflowdeck.xyz/refund.html)

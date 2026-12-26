@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sanfeng666.github.io/flowdeck/sitemap.xml

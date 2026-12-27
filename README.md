@@ -16,6 +16,8 @@ ChatGPT, Claude, Gemini, and DeepSeek generate clean Mermaid flowcharts and stru
 
 ## Browser Extension
 
+**Install Free on Microsoft Edge Add-ons:** [FlowDeck — Mermaid to Editable PPTX for AI Chats](https://microsoftedge.microsoft.com/addons/detail/dohmbgogddihklibmkbnnacjjogcofmc)
+
 The companion **FlowDeck MV3 Extension** (Edge Add-ons & Chrome compatible) adds a local **`Edit & Export PPTX`** pill directly onto Mermaid code blocks inside:
 - ChatGPT (`chatgpt.com` / `chat.openai.com`)
 - Claude (`claude.ai`)

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-default-tpl="roadmap_strategy_gtm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text &amp; Outline to Editable PowerPoint Flowchart — Offline Napkin AI Alternative | FlowDeck</title>
+  <meta name="description" content="Turn structured text outlines and strategy roadmaps into native editable PowerPoint (.pptx) diagrams without subscriptions or cloud uploads. 100% browser-local offline alternative to Napkin AI." />
+  <meta name="keywords" content="mermaid to pptx, mermaid to powerpoint editable, chatgpt mermaid to powerpoint, claude diagram to pptx, editable flowchart pptx, research roadmap pptx, mermaid to drawio" />
+  <meta name="google-site-verification" content="RK3plqsSUqkXaMSnbve7d3bjeBRIeUNGdN5zt7pqWFM" />
+  <link rel="canonical" href="https://getflowdeck.xyz/text-to-flowchart-pptx.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Text &amp; Outline to Editable PowerPoint Flowchart — Offline Napkin AI Alternative | FlowDeck" />
+  <meta property="og:description" content="Turn structured text outlines and strategy roadmaps into native editable PowerPoint (.pptx) diagrams without subscriptions or cloud uploads. 100% browser-local offline alternative to Napkin AI." />
+  <meta property="og:url" content="https://getflowdeck.xyz/text-to-flowchart-pptx.html" />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="FlowDeck" class="brand-logo" width="32" height="32" />
+      <div class="brand-text">
+        <div class="brand-row">
+          <span class="brand-name">FlowDeck</span>
+          <span class="badge-local">100% Offline</span>
+          <span id="detectedModeBadge" class="badge-mode">Mermaid Flowchart</span>
+        </div>
+        <div class="brand-sub">Convert Text Outlines &amp; Strategy Plans into Editable PowerPoint Diagrams Offline</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a id="linkExtension" class="btn btn-ghost" href="https://github.com/sanfeng666/flowdeck#browser-extension" target="_blank" rel="noopener noreferrer">AI Chat Extension</a>
+      <button id="btnCopyPrompt" class="btn btn-secondary" type="button">Copy AI Prompt</button>
+      <button id="btnProStatus" class="btn btn-pro" type="button">Unlock Pro · $9.90</button>
+    </div>
+  </header>
+
+  <div id="extArrivalBanner" class="ext-banner hidden" role="status">
+    <span id="extArrivalText">Imported diagram directly from your AI chat tab (100% local, zero server upload).</span>
+    <button id="btnDismissExtBanner" class="btn-link" type="button">Dismiss</button>
+  </div>
+
+  <div class="mobile-pc-bar">
+    <span>Editing slides on a laptop? Copy this link to open FlowDeck on desktop PowerPoint:</span>
+    <button id="btnMobileCopyUrl" class="btn btn-primary btn-sm" type="button">Copy Desktop Link</button>
+  </div>
+
+  <main class="studio">
+    <section class="pane editor-pane">
+      <div class="pane-head">
+        <div class="field-group">
+          <label for="templateSelect" class="field-label">Template</label>
+          <select id="templateSelect" class="select"></select>
+        </div>
+        <div class="field-group mode-group">
+          <label for="inputModeSelect" class="field-label">Syntax</label>
+          <select id="inputModeSelect" class="select select-sm">
+            <option value="auto" selected>Auto-Detect</option>
+            <option value="mermaid">Mermaid</option>
+            <option value="roadmap">Roadmap</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="editor-wrap">
+        <textarea id="dslInput" class="dsl-input" spellcheck="false" aria-label="Mermaid or Roadmap Outline Input" placeholder="Paste ChatGPT / Claude Mermaid code (flowchart LR / TD) or [Phase] roadmap outline..."></textarea>
+      </div>
+
+      <div class="editor-foot">
+        <div class="syntax-hint">
+          Paste raw <code>```mermaid</code> blocks from ChatGPT, Claude, Gemini, or DeepSeek — or switch to a multi-stage Roadmap template. Use <code>%% title: ...</code> to set the slide title.
+        </div>
+        <div class="editor-meta">
+          <span id="parseStatus" class="status-pill">Ready</span>
+          <button id="btnResetTpl" class="btn-link" type="button">Reset Template</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane preview-pane">
+      <div class="toolbar">
+        <div class="toolbar-controls">
+          <select id="themeSelect" class="select" aria-label="Color Theme"></select>
+          <select id="orientationSelect" class="select select-sm" aria-label="Layout Orientation">
+            <option value="auto" selected>Layout: Auto</option>
+            <option value="wide">16:9 Wide (LR)</option>
+            <option value="portrait">Portrait (TD)</option>
+          </select>
+          <select id="borderSelect" class="select select-sm" aria-label="Container Style">
+            <option value="academic_dashed" selected>Dashed Groups</option>
+            <option value="rounded">Solid Rounded</option>
+            <option value="flat">Sharp Executive</option>
+          </select>
+          <select id="densitySelect" class="select select-sm" aria-label="Text Size">
+            <option value="compact">Compact</option>
+            <option value="normal" selected>Standard</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="zoom-controls">
+          <button id="btnZoomOut" class="btn-icon" type="button" title="Zoom Out">-</button>
+          <button id="btnZoomFit" class="btn-icon btn-zoom-label" type="button" title="Fit to Canvas">Fit</button>
+          <button id="btnZoomIn" class="btn-icon" type="button" title="Zoom In">+</button>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <button id="btnExportPptx" class="btn btn-primary" type="button">
+          Export Editable .PPTX <span class="tag-pro">PRO</span>
+        </button>
+        <button id="btnExportDrawio" class="btn btn-outline" type="button">
+          .Draw.io XML <span class="tag-pro">PRO</span>
+        </button>
+        <button id="btnExportSvg" class="btn btn-outline" type="button">
+          Lossless .SVG <span class="tag-pro">PRO</span>
+        </button>
+        <button id="btnExportHdPng" class="btn btn-outline" type="button">
+          300dpi PNG <span class="tag-pro">PRO</span>
+        </button>
+        <button id="btnExportFreePng" class="btn btn-ghost" type="button">
+          Free Preview PNG
+        </button>
+      </div>
+
+      <div id="previewStage" class="preview-stage">
+        <div id="svgHost" class="svg-host"></div>
+      </div>
+
+      <div class="preview-foot">
+        <span id="sceneStats">0 native shapes</span>
+        <span class="guarantee-note">Every box, decision diamond, cylinder, and arrow exports as a native editable PowerPoint shape — zero flattened screenshots.</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="info-band" aria-label="Product Overview and Comparison">
+    <div class="info-grid">
+      <article class="info-card">
+        <h2>Why Native PowerPoint Shapes Matter</h2>
+        <p>ChatGPT, Claude, Gemini, and DeepSeek write clean Mermaid diagrams, yet exporting them usually yields blurry PNG screenshots or overlapping SVG paste-ins that teammates cannot edit in PowerPoint, Keynote, or Google Slides.</p>
+        <p>FlowDeck runs a deterministic zero-overlap layout engine directly inside your browser and writes real OpenXML shapes (<code>&lt;p:sp&gt;</code>) and routed connectors — ready for executive reviews, client decks, or grant committees.</p>
+      </article>
+      <article class="info-card">
+        <h2>Built for Both Corporate &amp; Academic Teams</h2>
+        <ul class="info-list">
+          <li><strong>Engineering &amp; Product</strong>: System architecture, microservices, API auth flows, quarterly roadmaps.</li>
+          <li><strong>Consulting &amp; Ops</strong>: Go-to-market strategy, enterprise onboarding SOPs, approval swimlanes.</li>
+          <li><strong>Academic &amp; Grant Writing</strong>: NIH/NSF Specific Aims, PhD methodology, clinical &amp; experimental pipelines.</li>
+          <li><strong>Zero Cloud Risk</strong>: 100% client-side offline processing. Confidential specs and unpublished grants never leave your browser.</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h2>One-Time $9.90 Lifetime vs $20–$49/mo</h2>
+        <p>No subscriptions, no AI credit meters, no account lock-in. Test unlimited diagrams and free preview PNGs first, then unlock native <code>.pptx</code>, <code>.drawio</code>, <code>.svg</code>, and 300dpi PNG once with an offline license key.</p>
+        <div class="seo-links">
+          <a href="mermaid-to-pptx.html">Mermaid to Editable PPTX Guide</a>
+          <a href="research-roadmap-pptx.html">Grant &amp; Research Roadmap Studio</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      FlowDeck Studio · 100% browser-local diagram &amp; PPTX engine (anonymous aggregate page counts only; zero cookies; zero diagram uploads).
+    </div>
+    <nav class="footer-links" aria-label="Legal and Resources">
+      <a href="mermaid-to-pptx.html">Mermaid to PPTX</a>
+      <a href="research-roadmap-pptx.html">Research Roadmaps</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="https://github.com/sanfeng666/flowdeck" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </footer>
+
+  <!-- Pro Upgrade & Offline License Activation Modal -->
+  <div id="proModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="proModalTitle">Unlock FlowDeck Pro — $9.90 One-Time</h3>
+          <p class="modal-sub">Pay once, keep forever. Zero recurring subscription, offline license key.</p>
+        </div>
+        <button id="btnCloseModal" class="btn-icon" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div id="proUnlockedBox" class="pro-active-box hidden">
+        <div class="pro-active-title">FlowDeck Pro is Active on This Browser</div>
+        <div id="proSerialInfo" class="pro-serial-info"></div>
+        <button id="btnClearLicense" class="btn-link danger-link" type="button">Remove License Key from This Browser</button>
+      </div>
+
+      <div id="proUpsellBox">
+        <div class="price-box">
+          <div class="price-main">$9.90 <span>USD · Lifetime One-Time</span></div>
+          <div class="price-compare">Replaces $20–$49/mo recurring AI diagramming subscriptions</div>
+          <ul class="feature-list">
+            <li>100% Native Editable PowerPoint (<code>.pptx</code>) shapes &amp; arrows (PowerPoint / Keynote / Google Slides)</li>
+            <li>100% Native Editable <code>.drawio</code> (mxGraph XML) files</li>
+            <li>Lossless Vector <code>.svg</code> + Watermark-Free 300dpi PNG</li>
+            <li>Works on both Mermaid Flowcharts and Multi-Stage Roadmaps, 100% offline</li>
+          </ul>
+          <a id="btnBuyPro" class="btn btn-primary btn-block" href="#" target="_blank" rel="noopener noreferrer">Get Lifetime Pro License ($9.90)</a>
+          <p id="checkoutNote" class="checkout-note"></p>
+        </div>
+
+        <div class="activate-box">
+          <label for="licenseKeyInput" class="field-label">Already have a license key? Activate Pro:</label>
+          <div class="activate-row">
+            <input id="licenseKeyInput" class="text-input" type="text" placeholder="Paste your Creem license key (or FDK1-... key)" autocomplete="off" />
+            <button id="btnActivateKey" class="btn btn-secondary" type="button">Activate</button>
+          </div>
+          <div id="licenseMessage" class="license-msg" role="alert"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

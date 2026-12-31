@@ -11,6 +11,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://getflowdeck.xyz/sequence-to-pptx.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://getflowdeck.xyz/research-roadmap-pptx.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
@@ -27,6 +32,16 @@
   </url>
   <url>
     <loc>https://getflowdeck.xyz/text-to-flowchart-pptx.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://getflowdeck.xyz/zh.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://getflowdeck.xyz/mermaid-to-pptx-zh.html</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
   </url>

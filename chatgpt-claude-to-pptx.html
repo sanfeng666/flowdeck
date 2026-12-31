@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-default-tpl="mermaid_saas_arch">
+<html lang="en" data-default-tpl="mermaid_saas_arch" data-default-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,14 +21,15 @@
       <img src="icons/icon48.png" alt="FlowDeck" class="brand-logo" width="32" height="32" />
       <div class="brand-text">
         <div class="brand-row">
-          <span class="brand-name">FlowDeck</span>
-          <span class="badge-local">100% Offline</span>
+          <span id="brandName" class="brand-name">FlowDeck</span>
+          <span id="badgeLocal" class="badge-local">100% Offline</span>
           <span id="detectedModeBadge" class="badge-mode">Mermaid Flowchart</span>
         </div>
-        <div class="brand-sub">Turn ChatGPT, Claude &amp; Gemini Mermaid Flowcharts into Real Editable PowerPoint Shapes</div>
+        <div id="brandSub" class="brand-sub">Turn ChatGPT, Claude &amp; Gemini Mermaid Flowcharts into Real Editable PowerPoint Shapes</div>
       </div>
     </div>
     <div class="topbar-actions">
+      <button id="btnLangToggle" class="btn btn-ghost btn-sm" type="button" title="Switch to Chinese UI (切换中文界面)">中文</button>
       <a id="linkExtension" class="btn btn-ghost" href="https://github.com/sanfeng666/flowdeck#browser-extension" target="_blank" rel="noopener noreferrer">AI Chat Extension</a>
       <button id="btnCopyPrompt" class="btn btn-secondary" type="button">Copy AI Prompt</button>
       <button id="btnProStatus" class="btn btn-pro" type="button">Unlock Pro · $9.90</button>
@@ -41,7 +42,7 @@
   </div>
 
   <div class="mobile-pc-bar">
-    <span>Editing slides on a laptop? Copy this link to open FlowDeck on desktop PowerPoint:</span>
+    <span id="mobileHintText">Editing slides on a laptop? Copy this link to open FlowDeck on desktop PowerPoint:</span>
     <button id="btnMobileCopyUrl" class="btn btn-primary btn-sm" type="button">Copy Desktop Link</button>
   </div>
 
@@ -49,26 +50,27 @@
     <section class="pane editor-pane">
       <div class="pane-head">
         <div class="field-group">
-          <label for="templateSelect" class="field-label">Template</label>
+          <label id="labelTemplate" for="templateSelect" class="field-label">Template</label>
           <select id="templateSelect" class="select"></select>
         </div>
         <div class="field-group mode-group">
-          <label for="inputModeSelect" class="field-label">Syntax</label>
+          <label id="labelSyntax" for="inputModeSelect" class="field-label">Syntax</label>
           <select id="inputModeSelect" class="select select-sm">
             <option value="auto" selected>Auto-Detect</option>
-            <option value="mermaid">Mermaid</option>
-            <option value="roadmap">Roadmap</option>
+            <option value="mermaid">Flowchart / Swimlane</option>
+            <option value="sequence">Sequence Diagram</option>
+            <option value="roadmap">Roadmap Outline</option>
           </select>
         </div>
       </div>
 
       <div class="editor-wrap">
-        <textarea id="dslInput" class="dsl-input" spellcheck="false" aria-label="Mermaid or Roadmap Outline Input" placeholder="Paste ChatGPT / Claude Mermaid code (flowchart LR / TD) or [Phase] roadmap outline..."></textarea>
+        <textarea id="dslInput" class="dsl-input" spellcheck="false" aria-label="Mermaid or Roadmap Outline Input" placeholder="Paste ChatGPT / Claude / DeepSeek Mermaid code (flowchart, swimlane, sequenceDiagram) or [Phase] roadmap outline..."></textarea>
       </div>
 
       <div class="editor-foot">
-        <div class="syntax-hint">
-          Paste raw <code>```mermaid</code> blocks from ChatGPT, Claude, Gemini, or DeepSeek — or switch to a multi-stage Roadmap template. Use <code>%% title: ...</code> to set the slide title.
+        <div id="syntaxHint" class="syntax-hint">
+          Paste raw <code>```mermaid</code> blocks (<code>flowchart</code>, <code>sequenceDiagram</code>, swimlanes) or switch to a multi-stage Roadmap. Use <code>%% title: ...</code> to set slide title.
         </div>
         <div class="editor-meta">
           <span id="parseStatus" class="status-pill">Ready</span>
@@ -106,16 +108,16 @@
 
       <div class="export-bar">
         <button id="btnExportPptx" class="btn btn-primary" type="button">
-          Export Editable .PPTX <span class="tag-pro">PRO</span>
+          <span id="btnExportPptxLabel">Export Editable .PPTX</span> <span class="tag-pro">PRO</span>
         </button>
         <button id="btnExportDrawio" class="btn btn-outline" type="button">
-          .Draw.io XML <span class="tag-pro">PRO</span>
+          <span id="btnExportDrawioLabel">.Draw.io XML</span> <span class="tag-pro">PRO</span>
         </button>
         <button id="btnExportSvg" class="btn btn-outline" type="button">
-          Lossless .SVG <span class="tag-pro">PRO</span>
+          <span id="btnExportSvgLabel">Lossless .SVG</span> <span class="tag-pro">PRO</span>
         </button>
         <button id="btnExportHdPng" class="btn btn-outline" type="button">
-          300dpi PNG <span class="tag-pro">PRO</span>
+          <span id="btnExportHdPngLabel">300dpi PNG</span> <span class="tag-pro">PRO</span>
         </button>
         <button id="btnExportFreePng" class="btn btn-ghost" type="button">
           Free Preview PNG
@@ -131,7 +133,7 @@
 
       <div class="preview-foot">
         <span id="sceneStats">0 native shapes</span>
-        <span class="guarantee-note">Every box, decision diamond, cylinder, and arrow exports as a native editable PowerPoint shape — zero flattened screenshots.</span>
+        <span id="guaranteeNote" class="guarantee-note">Every box, diamond, lifeline, and arrow exports as a native editable PowerPoint shape — zero flattened screenshots.</span>
       </div>
     </section>
   </main>
@@ -157,10 +159,12 @@
         <p>No subscriptions, no AI credit meters, no account lock-in. Test unlimited diagrams and free preview PNGs first, then unlock native <code>.pptx</code>, <code>.drawio</code>, <code>.svg</code>, and 300dpi PNG once with an offline license key.</p>
         <div class="seo-links">
           <a href="mermaid-to-pptx.html">Mermaid to Editable PPTX</a>
+          <a href="sequence-to-pptx.html">Sequence Diagram to PPTX</a>
           <a href="chatgpt-claude-to-pptx.html">ChatGPT &amp; Claude to PPTX</a>
           <a href="mermaid-to-drawio.html">Mermaid to Draw.io XML</a>
           <a href="text-to-flowchart-pptx.html">Text to Flowchart PPTX</a>
           <a href="research-roadmap-pptx.html">Research &amp; Grant Roadmaps</a>
+          <a href="zh.html">中文版（架构 / 泳道 / 时序图）</a>
         </div>
       </article>
     </div>
@@ -217,10 +221,12 @@
     </div>
     <nav class="footer-links" aria-label="Legal and Resources">
       <a href="mermaid-to-pptx.html">Mermaid to PPTX</a>
+      <a href="sequence-to-pptx.html">Sequence to PPTX</a>
       <a href="chatgpt-claude-to-pptx.html">ChatGPT/Claude to PPTX</a>
       <a href="mermaid-to-drawio.html">Mermaid to Draw.io</a>
       <a href="text-to-flowchart-pptx.html">Text to Flowchart</a>
       <a href="research-roadmap-pptx.html">Research Roadmaps</a>
+      <a href="zh.html">中文版</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="refund.html">Refund Policy</a>
@@ -234,34 +240,35 @@
       <div class="modal-head">
         <div>
           <h3 id="proModalTitle">Unlock FlowDeck Pro — $9.90 One-Time</h3>
-          <p class="modal-sub">Pay once, keep forever. Zero recurring subscription, offline license key.</p>
+          <p id="proModalSub" class="modal-sub">Pay once, keep forever. Zero recurring subscription, offline license key.</p>
         </div>
         <button id="btnCloseModal" class="btn-icon" type="button" aria-label="Close">×</button>
       </div>
 
       <div id="proUnlockedBox" class="pro-active-box hidden">
-        <div class="pro-active-title">FlowDeck Pro is Active on This Browser</div>
+        <div id="proActiveTitle" class="pro-active-title">FlowDeck Pro is Active on This Browser</div>
         <div id="proSerialInfo" class="pro-serial-info"></div>
         <button id="btnClearLicense" class="btn-link danger-link" type="button">Remove License Key from This Browser</button>
       </div>
 
       <div id="proUpsellBox">
         <div class="price-box">
-          <div class="price-main">$9.90 <span>USD · Lifetime One-Time</span></div>
-          <div class="price-compare">Free Mermaid-to-PPTX tools paste a flat picture into the slide. FlowDeck writes native editable PowerPoint shapes &amp; connectors — $9.90 once (no $20–$49/mo subscription).</div>
-          <ul class="feature-list">
-            <li>100% Native Editable PowerPoint (<code>.pptx</code>) shapes &amp; arrows (PowerPoint / Keynote / Google Slides)</li>
+          <div id="priceMain" class="price-main">$9.90 <span>USD · Lifetime One-Time</span></div>
+          <div id="priceCompare" class="price-compare">Free Mermaid-to-PPTX tools paste a flat picture into the slide. FlowDeck writes native editable PowerPoint shapes &amp; connectors — $9.90 once (no $20–$49/mo subscription).</div>
+          <ul id="proFeatureList" class="feature-list">
+            <li>100% Native Editable PowerPoint (<code>.pptx</code>) shapes, sequence lifelines, swimlanes &amp; arrows</li>
             <li>100% Native Editable <code>.drawio</code> (mxGraph XML) files</li>
             <li>Lossless Vector <code>.svg</code> + Watermark-Free 300dpi PNG</li>
-            <li>Works on both Mermaid Flowcharts and Multi-Stage Roadmaps, 100% offline</li>
+            <li>Works on Flowcharts, Sequence Diagrams, Swimlanes, Architectures &amp; Roadmaps — 100% offline</li>
           </ul>
           <a id="btnBuyPro" class="btn btn-primary btn-block" href="#" target="_blank" rel="noopener noreferrer">Get Lifetime Pro License ($9.90)</a>
           <button id="btnModalSamplePptx" class="btn btn-outline btn-block" type="button" style="margin-top:8px">Download Free Sample .PPTX (Verify Native Shapes First)</button>
           <p id="checkoutNote" class="checkout-note"></p>
+          <p id="altCheckoutNote" class="checkout-note hidden"></p>
         </div>
 
         <div class="activate-box">
-          <label for="licenseKeyInput" class="field-label">Already have a license key? Activate Pro:</label>
+          <label id="activateLabel" for="licenseKeyInput" class="field-label">Already have a license key? Activate Pro:</label>
           <div class="activate-row">
             <input id="licenseKeyInput" class="text-input" type="text" placeholder="Paste your Creem license key (or FDK1-... key)" autocomplete="off" />
             <button id="btnActivateKey" class="btn btn-secondary" type="button">Activate</button>

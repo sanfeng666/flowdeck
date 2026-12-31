@@ -18,11 +18,11 @@ Free Mermaid-to-PPTX tools (such as Mermaid Slides) paste a flat picture of your
 
 ## Key Capabilities
 
-- **Auto-Detect Dual Engine**: Paste raw ChatGPT / Claude `flowchart TD/LR` Mermaid blocks OR multi-stage `[Phase]` roadmap outlines.
-- **100% Native Editable `.pptx`**: Every rectangle, decision diamond, database cylinder, subgraph container, stage pillar, card, and arrow exports as an editable PowerPoint shape.
+- **Auto-Detect Multi-Engine**: Paste raw ChatGPT / Claude / DeepSeek `flowchart TD/LR`, cross-functional **Swimlanes** (`%% layout: swimlane`), layered **System Architectures** (`%% layout: layers`), **`sequenceDiagram`** (participants, lifelines, `autonumber`, `alt/else`, `loop`, `Note`), OR multi-stage `[Phase]` roadmap outlines.
+- **100% Native Editable `.pptx`**: Every rectangle, decision diamond, database cylinder, swimlane, sequence lifeline, control frame, card, and arrow exports as an editable PowerPoint shape (`<p:sp>`), with a 1-click **Free Sample `.PPTX`** verifier.
 - **Multi-Format Pro Output**: Native `.pptx`, native `.drawio` (`mxGraphModel` XML), lossless `.svg`, and watermark-free `300dpi` PNG.
-- **Cross-Crowd Templates & 8 Themes**: Built for both **Engineering / Product / Consulting / Ops** (SaaS architecture, enterprise approval SOP, GTM strategy, quarterly roadmap) AND **Academic / Grant Writing** (NIH/NSF Specific Aims, PhD experimental pipelines).
-- **100% Client-Side Offline**: Confidential corporate architecture and unpublished research grants never leave your browser.
+- **9 Templates, 8 Themes & English / 中文 UI**: Built for **Engineering / Product / Consulting / Pre-Sales** (microservice sequence, B2B delivery swimlane, 4-layer cloud architecture, GTM strategy, quarterly roadmap) AND **Academic / Grant Writing** (NIH/NSF Specific Aims, PhD pipelines).
+- **100% Client-Side Offline**: Confidential corporate architecture, proposals, and unpublished grants never leave your browser.
 
 ## Browser Extension
 
@@ -33,7 +33,9 @@ The companion **FlowDeck MV3 Extension** (Edge Add-ons & Chrome compatible) adds
 ## Links
 
 - Web Studio: [https://getflowdeck.xyz/](https://getflowdeck.xyz/)
+- 中文版工作台 (架构图 / 泳道图 / 时序图): [https://getflowdeck.xyz/zh.html](https://getflowdeck.xyz/zh.html)
 - Mermaid to Editable PPTX: [https://getflowdeck.xyz/mermaid-to-pptx.html](https://getflowdeck.xyz/mermaid-to-pptx.html)
+- Mermaid Sequence Diagram to PPTX: [https://getflowdeck.xyz/sequence-to-pptx.html](https://getflowdeck.xyz/sequence-to-pptx.html)
 - ChatGPT & Claude Mermaid to PPTX: [https://getflowdeck.xyz/chatgpt-claude-to-pptx.html](https://getflowdeck.xyz/chatgpt-claude-to-pptx.html)
 - Mermaid to Draw.io XML: [https://getflowdeck.xyz/mermaid-to-drawio.html](https://getflowdeck.xyz/mermaid-to-drawio.html)
 - Text & Outline to Editable Flowchart: [https://getflowdeck.xyz/text-to-flowchart-pptx.html](https://getflowdeck.xyz/text-to-flowchart-pptx.html)
